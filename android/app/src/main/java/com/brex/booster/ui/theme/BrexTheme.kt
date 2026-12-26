@@ -5,40 +5,25 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-object BrexColors {
-    val Obsidian = Color(0xFF070A0F)
-    val Graphite = Color(0xFF111622)
-    val GraphiteElevated = Color(0xFF182031)
-    val Outline = Color(0xFF243047)
-    val Cyan = Color(0xFF00E5FF)
-    val ElectricBlue = Color(0xFF3B82F6)
-    val Purple = Color(0xFF8B5CF6)
-    val Emerald = Color(0xFF10B981)
-    val Amber = Color(0xFFF59E0B)
-    val Crimson = Color(0xFFEF4444)
-    val TextPrimary = Color(0xFFF1F5F9)
-    val TextSecondary = Color(0xFF94A3B8)
-}
-
-private val BrexDarkColorScheme = darkColorScheme(
-    primary = BrexColors.Cyan,
-    onPrimary = BrexColors.Obsidian,
-    secondary = BrexColors.ElectricBlue,
-    onSecondary = BrexColors.TextPrimary,
-    tertiary = BrexColors.Purple,
-    background = BrexColors.Obsidian,
-    onBackground = BrexColors.TextPrimary,
-    surface = BrexColors.Graphite,
-    onSurface = BrexColors.TextPrimary,
-    surfaceVariant = BrexColors.GraphiteElevated,
-    onSurfaceVariant = BrexColors.TextSecondary,
-    outline = BrexColors.Outline,
+private val BrexColors = darkColorScheme(
+    primary = Color(0xFF38D9FF),
+    onPrimary = Color(0xFF00131A),
+    secondary = Color(0xFF9B8CFF),
+    onSecondary = Color(0xFF17102E),
+    background = Color(0xFF080B12),
+    onBackground = Color(0xFFEAF4FF),
+    surface = Color(0xFF111826),
+    onSurface = Color(0xFFEAF4FF),
+    surfaceVariant = Color(0xFF1A2637),
+    onSurfaceVariant = Color(0xFFB5C6D9),
+    outline = Color(0xFF33465B)
 )
 
 @Composable
-fun BrexBoosterTheme(content: @Composable () -> Unit) {
+fun BrexTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = BrexDarkColorScheme,
-        content = content,
+        colorScheme = BrexColors,
+        typography = MaterialTheme.typography,
+        content = content
     )
 }
