@@ -1,0 +1,27 @@
+[package]
+name = "brex_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Core adaptive optimization, thermal guard, and memory intelligence engine for Brex Booster"
+
+[lib]
+name = "brex_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["jni-bridge"]
+jni-bridge = ["dep:jni"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+jni = { workspace = true, optional = true }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

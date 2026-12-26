@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.BrexBooster" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/brex_bg_obsidian</item>
+        <item name="android:statusBarColor">@color/brex_bg_obsidian</item>
+        <item name="android:navigationBarColor">@color/brex_bg_obsidian</item>
+    </style>
+</resources>

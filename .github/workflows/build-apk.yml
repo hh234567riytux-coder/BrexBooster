@@ -1,0 +1,73 @@
+name: Build Brex Booster APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate project root
+        id: root
+        run: |
+          if [ -d "BrexBooster/rust" ]; then
+            echo "proj=BrexBooster" >> "$GITHUB_OUTPUT"
+          elif [ -d "rust" ]; then
+            echo "proj=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not find BrexBooster rust/ directory" >&2
+            exit 1
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 35 SDK & NDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;26.3.11579264"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> "$GITHUB_ENV"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Install cargo-ndk
+        uses: taiki-e/install-action@cargo-ndk
+
+      - name: Run Rust unit tests
+        working-directory: ${{ steps.root.outputs.proj }}/rust
+        run: cargo test --workspace
+
+      - name: Cross-compile libbrex_core.so for Android
+        working-directory: ${{ steps.root.outputs.proj }}/rust/brex_core
+        run: cargo ndk -t arm64-v8a -t armeabi-v7a -o ../../android/app/src/main/jniLibs build --release
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build Debug APKs
+        working-directory: ${{ steps.root.outputs.proj }}/android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrexBooster-Debug-APKs
+          path: ${{ steps.root.outputs.proj }}/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
